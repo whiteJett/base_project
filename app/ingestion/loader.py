@@ -68,6 +68,6 @@ def split_with_visibility(docs: List[Document], visibility: str, doc_id: str | N
     return chunks
 
 if __name__ == "__main__":
-    docs=split_docs(load_docs("/home/zero/PycharmProjects/PythonProject1/date/docs"))
+    docs=split_docs(load_docs("/data/docs"))
     for _ in docs:
         print(_)
