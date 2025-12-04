@@ -1,4 +1,10 @@
-from pydantic import BaseModel
+from pydantic import BaseModel#子类继承后会获得以下能力：
+#1. 定义简单数据模型
+#2. 数据序列化（转字典 ->JSON）
+#3. 字段约束（更精细的验证规则）通过 Field 定义字段的约束条件（如长度、范围、描述等）
+#4. 嵌套模型（复杂数据结构）
+#5. 从字典 / JSON 解析模型
+#通过 model_validate() （Pydantic 2.x）或 parse_obj()（Pydantic 1.x）从字典 / JSON 快速创建模型实例：
 from dotenv import load_dotenv
 import os
 
@@ -18,3 +24,4 @@ class Settings(BaseModel):
     base_url:str= 'https://api.deepseek.com'
 
 settings = Settings()
+

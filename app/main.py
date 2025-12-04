@@ -1,4 +1,12 @@
-from fastapi import FastAPI
+from app.deps import get_vs,get_embeddings
+from app.ingestion.loader import load_single_file,split_with_visibility,load_docs,split_docs
+from app.config import settings
+import time
+import uuid#全局唯一标识符
+from pathlib import Path
+from typing import Optional
+import chromadb
+from fastapi import FastAPI,UploadFile,File,Form,HTTPException
 from pydantic import BaseModel#--->把类变成jason
 from app.router_graph import router_graph
 
@@ -16,3 +24,96 @@ class ChatResp(BaseModel):
 def chat(req: ChatReq):
     out = router_graph.invoke(req.model_dump())
     return {"answer": out["answer"]}
+
+DATA_DOCS_DIR = Path("./data/docs")
+DATA_DOCS_DIR.mkdir(parents=True, exist_ok=True)
+
+@app.post("/ingest")
+async def ingest(    #假象多线程
+    file: UploadFile = File(...),
+    visibility: str = Form("public"),#从前端拿可见性
+    doc_id: Optional[str] = Form(None),#从前端拿文件ID
+):
+    """
+    Upload a single document and upsert into Chroma.
+
+    - Saves file to ./data/docs/
+    - Loads & splits into chunks
+    - Attaches visibility/doc_id metadata
+    - Upserts into the configured Chroma collection
+    """
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="Empty filename")#无文件抛异常
+
+    visibility = (visibility or "public").strip().lower()#取可见性
+
+    suffix = Path(file.filename).suffix
+    safe_name = f"{int(time.time())}_{uuid.uuid4().hex}{suffix}"#时间辍叠加uuid表示标识符
+    save_path = DATA_DOCS_DIR / safe_name#构建一个文件的保存路径
+
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Empty file")#验证文件是否为空
+    save_path.write_bytes(content)#保存文件内容到指定路径
+
+    docs = load_single_file(save_path)#加载并解析文件
+    if not docs:
+        raise HTTPException(status_code=400, detail=f"Unsupported or empty file type: {suffix}")#验证文件解析结果
+
+    chunks = split_with_visibility(docs, visibility=visibility, doc_id=doc_id)#分割文档片段
+
+    vs = get_vs()
+    vs.add_documents(chunks)
+
+
+    return {
+        "saved_as": str(save_path),
+        "visibility": visibility,
+        "doc_id": doc_id,
+        "chunks": len(chunks),
+    }
+
+
+
+@app.post("/reindex")
+def reindex(
+    visibility_default: str = Form("public"),
+):
+    """
+    Full rebuild of the collection from ./data/docs.
+
+    WARNING: This deletes the current collection first.
+    """
+    visibility_default = (visibility_default or "public").strip().lower()
+
+    # 1) Delete & recreate collection via chromadb client
+    client = chromadb.HttpClient(host=settings.chroma_host, port=settings.chroma_port)
+    try:
+        client.delete_collection(settings.collection_name)
+    except Exception:
+        pass
+    client.get_or_create_collection(settings.collection_name)
+
+    # 2) Rebuild using LangChain wrapper
+    vs = get_vs()#获得向量数据库
+    raw_docs = load_docs(str(DATA_DOCS_DIR))
+    if not raw_docs:
+        return {"chunks": 0, "docs": 0, "message": "No documents found in data/docs"}
+
+    chunks = split_docs(raw_docs)
+    for c in chunks:
+        c.metadata = dict(c.metadata or {})
+        c.metadata.setdefault("visibility", visibility_default)
+
+    vs.add_documents(chunks)
+    try:
+        vs.persist()
+    except Exception:
+        pass
+
+    return {"docs": len(raw_docs), "chunks": len(chunks), "visibility_default": visibility_default}
+
+
+@app.get("/")
+def root():
+    return {"status": "ok", "docs": "/docs"}
