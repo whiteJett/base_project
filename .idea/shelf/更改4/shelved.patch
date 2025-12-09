@@ -1,0 +1,12 @@
+Index: html/1.css
+===================================================================
+diff --git a/html/1.css b/html/1.css
+deleted file mode 100644
+--- a/html/1.css	(revision df9a8b8b24cf32268ddd134d2a05087798711704)
++++ /dev/null	(revision df9a8b8b24cf32268ddd134d2a05087798711704)
+@@ -1,4 +0,0 @@
+-body {
+-    background-color: #001f3f; /* 深蓝色 */
+-    color: #ffffff;            /* 字体改成白色，方便看清 */
+-}
+\ No newline at end of file

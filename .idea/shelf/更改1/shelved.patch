@@ -1,0 +1,24 @@
+Index: html/main.py
+===================================================================
+diff --git a/html/main.py b/html/main.py
+deleted file mode 100644
+--- a/html/main.py	(revision df9a8b8b24cf32268ddd134d2a05087798711704)
++++ /dev/null	(revision df9a8b8b24cf32268ddd134d2a05087798711704)
+@@ -1,16 +0,0 @@
+-# main.py
+-from fastapi import FastAPI, Form
+-
+-app = FastAPI()
+-
+-@app.post("/login")
+-async def login(
+-        username: str = Form(...),
+-        password: str = Form(...)
+-):
+-    # 在后台打印用户名和密码
+-    print(f"用户名：{username}")
+-    print(f"密码：{password}")
+-
+-    # 返回一个简单的响应给前端
+-    return {"message": "OK SUCCESS", "username": username}
+\ No newline at end of file

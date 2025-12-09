@@ -1,0 +1,26 @@
+Index: html/1.html
+===================================================================
+diff --git a/html/1.html b/html/1.html
+deleted file mode 100644
+--- a/html/1.html	(revision df9a8b8b24cf32268ddd134d2a05087798711704)
++++ /dev/null	(revision df9a8b8b24cf32268ddd134d2a05087798711704)
+@@ -1,18 +0,0 @@
+-<!DOCTYPE html>
+-<html lang="en">
+-<head>
+-    <meta charset="UTF-8">
+-    <title>百度</title>
+-    <link rel="stylesheet" href="style.css">
+-</head>
+-<body>
+-<h1>你好</h1>
+-<h2>你好</h2>
+-<form>
+-     用户名<input name="username"><br>
+-    密码<input name="password" type="password"><br>
+-    <input type="submit" value="注册">
+-</form>
+-<script src="main.js"></script>
+-</body>
+-</html>
+\ No newline at end of file
