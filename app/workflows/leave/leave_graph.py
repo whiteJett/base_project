@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import re
 import json
 import uuid
 from datetime import datetime
@@ -11,30 +11,30 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from app.deps import get_llm
 from app.workflows.leave.models import LeaveState
 from app.workflows.leave.rules import validate_leave
+from app.prompts.HRprompts import HRPrompts
 
-
-SLOT_SYSTEM = (
-    "你是企业HR请假助手。"
-    "你的任务是从用户请假描述中抽取结构化信息。"
-    "只输出JSON，不要解释。"
-)
-
-SLOT_USER = """请从下面文本中抽取字段，输出严格 JSON：
-{{
-  "leave_type": "annual|sick|personal|other",
-  "start_time": "YYYY-MM-DD HH:MM 或 null",
-  "end_time": "YYYY-MM-DD HH:MM 或 null",
-  "reason": "string 或 null"
-}}
-
-要求：
-- 如果用户没有明确说开始/结束时间，就输出 null
-- 时间必须是 ISO 8601 格式（YYYY-MM-DD HH:MM）
-- 不要编造时间
-- 只输出 JSON
-
-文本：{text}
-"""
+# SLOT_SYSTEM = (
+#     "你是企业HR请假助手。"
+#     "你的任务是从用户请假描述中抽取结构化信息。"
+#     "只输出JSON，不要解释。"
+# )
+#
+# SLOT_USER = """请从下面文本中抽取字段，输出严格 JSON：
+# {{
+#   "leave_type": "annual|sick|personal|other",
+#   "start_time": "YYYY-MM-DD HH:MM 或 null",
+#   "end_time": "YYYY-MM-DD HH:MM 或 null",
+#   "reason": "string 或 null"
+# }}
+#
+# 要求：
+# - 如果用户没有明确说开始/结束时间，就输出 null
+# - 时间必须是 ISO 8601 格式（YYYY-MM-DD HH:MM）
+# - 不要编造时间
+# - 只输出 JSON
+#
+# 文本：{text}
+# """
 
 
 def _safe_json_load(s: str) -> Dict[str, Any]:
@@ -61,14 +61,21 @@ def _safe_iso(s: Any) -> str | None:
     except Exception:
         return None
 
+def _extract_leave_id(text: str) -> str | None:
+    if not text:
+        return None
+    m = re.search(r"\bLV-[0-9a-fA-F]{6,12}\b", text)
+    return m.group(0) if m else None
+
 
 def extract_slots_node(state: LeaveState) -> dict:
     llm = get_llm()
+    HR=HRPrompts()
     text = state.get("text", "") or state.get("question", "") or ""
 
     messages = [
-        SystemMessage(content=SLOT_SYSTEM),
-        HumanMessage(content=SLOT_USER.format(text=text)),
+        SystemMessage(content=HR.SLOT_SYSTEM),
+        HumanMessage(content=HR.SLOT_USER.format(text=text)),
     ]
     raw = llm.invoke(messages).content#
     data = _safe_json_load(raw)
@@ -127,6 +134,19 @@ def decide_confirm(state: LeaveState) -> str:
     if text in {"确认", "确定", "yes", "ok", "submit"}:
         return "create"
     return "end"
+
+def decide_intent(state: LeaveState) -> str:
+    """apply / query / cancel"""
+    text = (state.get("text") or state.get("question") or "").lower()
+
+    if any(k in text for k in ["取消", "撤销", "作废"]):
+        return "cancel"
+
+    if any(k in text for k in ["查询", "查", "状态", "进度", "结果"]):
+        if any(k in text for k in ["请假", "年假", "病假", "事假", "休假", "调休", "假期", "申请", "单"]):
+            return "query"
+
+    return "apply"
 
 
 def create_leave_node(state: LeaveState) -> dict:

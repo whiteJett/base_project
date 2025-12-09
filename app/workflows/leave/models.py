@@ -30,4 +30,5 @@ class LeaveState(TypedDict, total=False):#请假的状态
     answer: str
     confirmed: bool
     leave_id: Optional[str]
+    question: str
     #typedict -->原数据

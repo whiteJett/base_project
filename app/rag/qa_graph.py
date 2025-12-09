@@ -3,7 +3,7 @@ from typing import TypedDict, List, Any
 from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import HumanMessage, AIMessage
 
-from app.rag.prompts import QA_SYSTEM, QA_USER
+from app.prompts.QAprompts import QAPrompts
 from app.deps import get_llm, get_vs
 
 
@@ -61,9 +61,9 @@ def generate_answer(state: QAState) -> dict:
         f"[{i+1}] {d.page_content}\n(source={d.metadata.get('source')}, page={d.metadata.get('page')})"
         for i, d in enumerate(docs[:6])
     )
-
-    prompt = QA_USER.format(question=state["question"], context=context)
-    messages = [AIMessage(content=QA_SYSTEM), HumanMessage(content=prompt)]
+    qa=QAPrompts()
+    prompt = qa.QA_USER.format(question=state["question"], context=context)
+    messages = [AIMessage(content=qa.QA_SYSTEM), HumanMessage(content=prompt)]
     ans = llm.invoke(messages).content
     return {"answer": ans}
 
