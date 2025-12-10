@@ -20,6 +20,8 @@ from app.db.mysql import (
     get_leave_request,
     cancel_leave_request,
 )
+from datetime import timezone, timedelta
+beijing_tz = timezone(timedelta(hours=8))
 
 # ========= Prompts =========
 
@@ -173,7 +175,7 @@ def parse_time_node(state: LeaveState) -> dict:
 
     llm = get_llm()
     text = state.get("text", "") or state.get("question", "") or ""
-    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    now = datetime.now(beijing_tz).strftime("%Y-%m-%d %H:%M")
     time=TIMEPrompts()
 
     messages = [
@@ -302,8 +304,9 @@ def build_leave_graph():
         {"apply": "parse_time", "query": "query", "cancel": "cancel"},
     )
 
-    g.add_edge("parse_time", "extract")
     g.add_edge("extract", "validate")
+    g.add_edge("parse_time", "extract")
+
 
     g.add_conditional_edges(
         "validate",

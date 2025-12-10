@@ -1,4 +1,3 @@
-
 from app.deps import get_vs,get_embeddings
 from app.ingestion.loader import load_single_file,split_with_visibility,load_docs,split_docs
 from app.config import settings
@@ -8,10 +7,19 @@ from pathlib import Path
 from typing import Optional
 import chromadb
 from fastapi import FastAPI,UploadFile,File,Form,HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel#--->把类变成jason
 from app.router_graph import router_graph
 
 app = FastAPI(title="Enterprise KB Assistant")
+# 添加 CORS 中间件
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # 生产环境建议改为具体域名，如 ["http://localhost:3000", "http://your-frontend.com"]
+    allow_credentials=True,
+    allow_methods=["*"],  # 允许所有方法（GET, POST 等）
+    allow_headers=["*"],  # 允许所有 headers
+)
 DATA_DOCS_DIR = Path("./data/docs")
 DATA_DOCS_DIR.mkdir(parents=True, exist_ok=True)
 SESSIONS: dict[str, dict] = {}
