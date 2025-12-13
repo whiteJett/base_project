@@ -316,8 +316,8 @@ def build_leave_graph():
          "query": "query",
          "cancel": "cancel",
          "list": "list",
-         "approve": "approve",
-         "reject": "reject",
+         # "approve": "approve",
+         # "reject": "reject",
          "modify": "modify",
          },
     )

@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v4">
-      <change beforePath="$PROJECT_DIR$/app/db/mysql.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/db/mysql.py" afterDir="false" />
+    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v5">
       <change beforePath="$PROJECT_DIR$/app/workflows/leave/leave_graph.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/workflows/leave/leave_graph.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -285,7 +284,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765594300508</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="修改v5">
+      <option name="closed" value="true" />
+      <created>1765610776400</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1765610776400</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -308,7 +315,8 @@
     <MESSAGE value="修改" />
     <MESSAGE value="修改v3" />
     <MESSAGE value="修改v4" />
-    <option name="LAST_COMMIT_MESSAGE" value="修改v4" />
+    <MESSAGE value="修改v5" />
+    <option name="LAST_COMMIT_MESSAGE" value="修改v5" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/PythonProject1$redis_session.coverage" NAME="redis_session 覆盖结果" MODIFIED="1765590213592" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/db" />
