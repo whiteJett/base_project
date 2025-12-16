@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v6">
+    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="v1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -190,6 +190,7 @@
       <workItem from="1765528132550" duration="87000" />
       <workItem from="1765549196419" duration="2607000" />
       <workItem from="1765586362054" duration="707000" />
+      <workItem from="1765782445067" duration="1078000" />
     </task>
     <task id="LOCAL-00001" summary="项目代码第一版">
       <option name="closed" value="true" />
