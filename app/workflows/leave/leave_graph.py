@@ -401,19 +401,31 @@ def extract_slots_node(state: LeaveState) -> dict:
     return {"req": req}
 
 def validate_node(state: LeaveState) -> dict:
-    req = state.get("req") or {}
+    req = state.get("req") or {}#同之前：从状态中获取用户提交的请假请求数据（如开始日期、天数、原因等），没有则为空字典。
     requester = req.get("requester") or state.get("requester", "anonymous")
+#确定是谁在请假（申请人身份）。
+#优先从请假请求本身取（例如用户明确说了“我是张三请假”）
+#如果没有，再从状态的顶级字段取（可能在流程一开始就记录了用户身份）
+#都沒有就默认 "anonymous"（匿名）
+#这很重要，因为剩余假期是按人计算的。
 
-    bal = get_leave_balance(requester) or {}  #
-    annual_balance = float(bal.get("annual_days", 0))
+    bal = get_leave_balance(requester) or {}  #调用外部函数根据申请人身份去查询其假期余额
+    annual_balance = float(bal.get("annual_days", 0))#从余额中取出年假剩余天数（annual_days），转为浮点数（因为假期可能有半天的0.5）。如果没有则默认为 0。
 
     missing, violations = validate_leave(req, balance_days=annual_balance)
+#调用校验函数，这次传入的是真实的剩余年假天数，而不是之前硬编码的 5.0。
+#这样就能准确判断：
+#是否缺少必填字段（如开始日期、请假天数、原因等）→ 返回 missing 列表
+#是否违反规则，例如：
+#请求天数 > 剩余年假天数 → "超过剩余年假"
+#请假日期包含周末/节假日（如果有此规则）
+#请假天数小于最小单位等 → 放入 violations 列表
     return {"missing_fields": missing, "violations": violations, "req": req}
 
 def decide_next(state: LeaveState) -> str:
-    if state.get("missing_fields") or state.get("violations"):
+    if state.get("missing_fields") or state.get("violations"):#如果有缺失字段 或者 有规则违反 → 去 "need_info" 节点（让AI助手追问用户补充或修正）
         return "need_info"
-    return "confirm"
+    return "confirm"#如果两者都没有 → 去 "confirm" 节点（进入最终确认或提交阶段）
 
 def need_info_node(state: LeaveState) -> dict:
     missing = state.get("missing_fields") or []
