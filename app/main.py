@@ -1,3 +1,5 @@
+
+
 from app.deps import get_vs,get_embeddings
 from app.ingestion.loader import load_single_file,split_with_visibility,load_docs,split_docs
 from app.config import settings
@@ -6,13 +8,24 @@ import uuid#全局唯一标识符
 from pathlib import Path
 from typing import Optional
 import chromadb
-from fastapi import FastAPI,UploadFile,File,Form,HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel#--->把类变成jason
 from app.router_graph import router_graph
 from app.db.redis_session import load_session, save_session
+from app.api.auth_api import router as auth_router
+from app.api.rbac_api import router as rbac_router
+
+from app.secutiry.rbac.perm import require_permission
+
+
 
 app = FastAPI(title="Enterprise KB Assistant")
+app.include_router(auth_router)
+app.include_router(rbac_router)
+
+
+
 # 添加 CORS 中间件
 app.add_middleware(
     CORSMiddleware,
@@ -74,6 +87,8 @@ async def ingest(    #假象多线程
     file: UploadFile = File(...),
     visibility: str = Form("public"),#从前端拿可见性
     doc_id: Optional[str] = Form(None),#从前端拿文件ID
+# 添加这一行：要求有管理文档的权限
+    _: bool = Depends(require_permission("kb.manage_docs"))
 ):
     """
     Upload a single document and upsert into Chroma.
@@ -119,6 +134,8 @@ async def ingest(    #假象多线程
 @app.post("/reindex")
 def reindex(
     visibility_default: str = Form("public"),
+# 重新索引也需要管理权限
+    _: bool = Depends(require_permission("kb.manage_docs"))
 ):
     """
     Full rebuild of the collection from ./data/docs.

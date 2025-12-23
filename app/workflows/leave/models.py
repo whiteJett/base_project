@@ -32,3 +32,8 @@ class LeaveState(TypedDict, total=False):#请假的状态
     leave_id: Optional[str]
     question: str
     #typedict -->原数据
+
+    user_id: Optional[int]
+    roles: List[str]
+    permissions: List[str]
+    is_super_admin: bool
