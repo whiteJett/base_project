@@ -1,5 +1,5 @@
-
-
+from app.api import kb_api
+from app.db import kb_db
 from app.deps import get_vs,get_embeddings
 from app.ingestion.loader import load_single_file,split_with_visibility,load_docs,split_docs
 from app.config import settings
@@ -11,19 +11,19 @@ import chromadb
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel#--->把类变成jason
+
+from app.model.auth_model import UserInDB
 from app.router_graph import router_graph
 from app.db.redis_session import load_session, save_session
-from app.api.auth_api import router as auth_router
+from app.api.auth_api import router as auth_router, get_current_user
 from app.api.rbac_api import router as rbac_router
-
-from app.secutiry.rbac.perm import require_permission
-
-
+from app.secutiry.rbac.perm import check_permission
 
 app = FastAPI(title="Enterprise KB Assistant")
 app.include_router(auth_router)
 app.include_router(rbac_router)
 
+app.include_router(kb_api.router)
 
 
 # 添加 CORS 中间件
@@ -88,7 +88,8 @@ async def ingest(    #假象多线程
     visibility: str = Form("public"),#从前端拿可见性
     doc_id: Optional[str] = Form(None),#从前端拿文件ID
 # 添加这一行：要求有管理文档的权限
-    _: bool = Depends(require_permission("kb.manage_docs"))
+    overwrite: bool = Form(False),
+    current_user: UserInDB = Depends(get_current_user),
 ):
     """
     Upload a single document and upsert into Chroma.
@@ -98,10 +99,25 @@ async def ingest(    #假象多线程
     - Attaches visibility/doc_id metadata
     - Upserts into the configured Chroma collection
     """
+    check_permission(current_user, "kb.manage_docs")
+
     if not file.filename:
         raise HTTPException(status_code=400, detail="Empty filename")#无文件抛异常
 
     visibility = (visibility or "public").strip().lower()#取可见性
+    doc_id = (doc_id or f"doc-{uuid.uuid4().hex[:12]}").strip()
+
+    existed = kb_db.get_kb_document(doc_id)
+    if existed and not overwrite:
+        raise HTTPException(status_code=409, detail=f"doc_id already exists: {doc_id}")
+
+    if existed and overwrite:
+        from app.rag.chroma_admin import delete_by_doc_id
+
+        try:
+            delete_by_doc_id(doc_id)
+        except Exception:
+            print(f"{doc_id}删除文档向量失败")
 
     suffix = Path(file.filename).suffix
     safe_name = f"{int(time.time())}_{uuid.uuid4().hex}{suffix}"#时间辍叠加uuid表示标识符
@@ -115,12 +131,44 @@ async def ingest(    #假象多线程
     docs = load_single_file(save_path)#加载并解析文件
     if not docs:
         raise HTTPException(status_code=400, detail=f"Unsupported or empty file type: {suffix}")#验证文件解析结果
+    extra_meta = {
+        "original_filename": file.filename,
+        "stored_path": str(save_path),
+        "uploader_user_id": current_user.id,
+        "uploader_username": current_user.username,
+        "uploaded_at": int(time.time()),
+    }
 
-    chunks = split_with_visibility(docs, visibility=visibility, doc_id=doc_id)#分割文档片段
+    chunks = split_with_visibility(docs, visibility=visibility, doc_id=doc_id, extra_meta=extra_meta)
+    #分割文档片段
 
     vs = get_vs()
     vs.add_documents(chunks)
 
+    try:
+        vs.persist()
+    except Exception:
+        pass
+
+    try:
+        from app.rag.chroma_admin import count_by_doc_id
+
+        chroma_cnt = count_by_doc_id(doc_id)
+    except Exception:
+        chroma_cnt = len(chunks)
+
+    try:
+        kb_db.upsert_kb_document(
+            doc_id=doc_id,
+            original_filename=file.filename,
+            stored_path=str(save_path),
+            visibility=visibility,
+            uploader_user_id=current_user.id,
+            uploader_username=current_user.username,
+            chunk_count=chroma_cnt,
+        )
+    except Exception:
+        pass
 
     return {
         "saved_as": str(save_path),
@@ -135,13 +183,14 @@ async def ingest(    #假象多线程
 def reindex(
     visibility_default: str = Form("public"),
 # 重新索引也需要管理权限
-    _: bool = Depends(require_permission("kb.manage_docs"))
+    current_user: UserInDB = Depends(get_current_user),
 ):
     """
     Full rebuild of the collection from ./data/docs.
 
     WARNING: This deletes the current collection first.
     """
+    check_permission(current_user, "kb.manage_docs")
     visibility_default = (visibility_default or "public").strip().lower()
 
     # 1) Delete & recreate collection via chromadb client

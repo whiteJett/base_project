@@ -58,13 +58,17 @@ def load_single_file(path: Path) -> List[Document]:#为了应对后续文件单�
 
 
 
-def split_with_visibility(docs: List[Document], visibility: str, doc_id: str | None = None) -> List[Document]:
+def split_with_visibility(docs: List[Document], visibility: str, doc_id: str | None = None,extra_meta: dict | None = None,) -> List[Document]:
     chunks = split_docs(docs)#第二个函数主要是把一批Document切成小块，并且给每一小块贴上权限标签visibility和文档ID。
     for c in chunks:
         c.metadata = dict(c.metadata or {})#取出文档本身的原数据放入字典
         c.metadata["visibility"] = visibility#原数据-->数据的数据（描述数据或文件的数据）
         if doc_id:
             c.metadata["doc_id"] = doc_id
+        for k, v in extra_meta.items():
+            if v is not None:
+                c.metadata[k] = v
+
     return chunks
 
 if __name__ == "__main__":
