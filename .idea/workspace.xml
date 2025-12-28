@@ -4,15 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改6.2">
-      <change afterPath="$PROJECT_DIR$/app/api/kb_api.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/db/kb_db.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/model/kb_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/rag/chroma_admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/data_source_mapping.xml" afterDir="false" />
+    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改6.3">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ingestion/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/ingestion/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/kb_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/kb_api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/db/kb_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/db/kb_db.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/model/kb_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/model/kb_model.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,7 +29,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="v6.2" />
+        <entry key="$PROJECT_DIR$" value="v6.3" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -71,7 +68,7 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v6.3&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;v6.4&quot;,
     &quot;last_opened_file_path&quot;: &quot;/home/zero/PycharmProjects/PythonProject1&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -272,6 +269,9 @@
       <workItem from="1766306905318" duration="3460000" />
       <workItem from="1766310389065" duration="4853000" />
       <workItem from="1766467903888" duration="13833000" />
+      <workItem from="1766490584974" duration="1280000" />
+      <workItem from="1766640977138" duration="10254000" />
+      <workItem from="1766745004587" duration="1018000" />
     </task>
     <task id="LOCAL-00001" summary="项目代码第一版">
       <option name="closed" value="true" />
@@ -369,7 +369,15 @@
       <option name="project" value="LOCAL" />
       <updated>1766468073005</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="修改6.3">
+      <option name="closed" value="true" />
+      <created>1766490820771</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1766490820771</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -395,7 +403,8 @@
     <MESSAGE value="修改" />
     <MESSAGE value="修改6.1" />
     <MESSAGE value="修改6.2" />
-    <option name="LAST_COMMIT_MESSAGE" value="修改6.2" />
+    <MESSAGE value="修改6.3" />
+    <option name="LAST_COMMIT_MESSAGE" value="修改6.3" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/PythonProject1$redis_session.coverage" NAME="redis_session 覆盖结果" MODIFIED="1765590213592" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/db" />
