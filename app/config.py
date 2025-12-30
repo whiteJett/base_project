@@ -14,6 +14,7 @@ class Settings(BaseModel):
     dashscope_api_key: str = os.getenv("DASHSCOPE_API_KEY", "")  # 千问所需，从阿里云获取
     qwen_embedding_model: str = "text-embedding-v1"  # 千问官方嵌入模型名（固定）
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
+    audio_collection_name: str = os.getenv("AUDIO_COLLECTION_NAME", "audio_base")
     model_name: str = os.getenv("MODEL_NAME", "deepseek-chat")
     chroma_dir: str = os.getenv("CHROMA_DIR", "./data/chroma")
     chroma_host: str = os.getenv("CHROMA_HOST", "localhost")

@@ -4,24 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改6.4">
-      <change afterPath="$PROJECT_DIR$/app/api/audio_api.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/audio/asr.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/audio/audio_loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/audio/segmenter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/db/audio_db.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/model/audio_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/rag/retrieve_audio.py" afterDir="false" />
+    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v8">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/auth_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/auth_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/kb_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/kb_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/rbac_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/rbac_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/db/auth_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/db/auth_db.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/security/security.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/secutiry/rbac/perm.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/security/rbac/perm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/secutiry/rbac/perm_codes.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/security/rbac/perm_codes.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/deps.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/deps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/rag/vectorstore.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/rag/vectorstore.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -290,6 +277,7 @@
       <workItem from="1766745004587" duration="1018000" />
       <workItem from="1766900172129" duration="16370000" />
       <workItem from="1766925441909" duration="4260000" />
+      <workItem from="1767072520387" duration="3498000" />
     </task>
     <task id="LOCAL-00001" summary="项目代码第一版">
       <option name="closed" value="true" />
