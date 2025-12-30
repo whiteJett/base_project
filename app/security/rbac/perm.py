@@ -105,3 +105,22 @@ def has_permission(*,
     # 判断perm_code是不是在user_id所拥有的perms里面，即检验是否有权限
     resolved = _resolve_perms(user_id=user_id, perms=perms)
     return perm_code in resolved
+
+
+def compute_allowed_kb_visibilities(user) -> list[str]:
+    """根据用户身份计算允许访问的范围"""
+    # 基础权限：所有人都能看 public
+    allowed = ["public"]
+
+    # 如果是超级管理员，查看所有
+    if getattr(user, "is_super_admin", False):
+        return ["public", "internal", "hr", "it"]
+
+    # 获取用户的角色列表（假设 UserInDB 中有 roles 字段）
+    roles = getattr(user, "roles", [])
+    if "admin" in roles:
+        allowed.append("internal")
+    if "hr" in roles:
+        allowed.append("hr")
+    # ...以此类推
+    return allowed
