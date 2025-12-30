@@ -5,8 +5,8 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import rbac_db
 from app.model.rbac_model import SetUserRolesReq, SetRolePermsReq
-from app.secutiry.rbac.perm import require_permission
-from app.secutiry.rbac.perm_codes import Permission
+from app.security.rbac.perm import require_permission
+from app.security.rbac.perm_codes import Permission
 
 router = APIRouter(prefix="/rbac", tags=["rbac"])
 

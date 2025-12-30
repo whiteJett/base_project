@@ -25,3 +25,8 @@ redis==7.1.0
 # --- auth ---
 passlib[bcrypt]==1.7.4
 python-jose[cryptography]>=3.3.0,<4.0
+
+faster-whisper>=1.0.0   # ASR语音转文字
+ffmpeg-python>=0.2.0    # 调用ffmpeg
+soundfile>=0.12.1
+numpy>=1.26.0

@@ -1,7 +1,7 @@
 from app.api import kb_api
 from app.api.kb_api import normalize_visibility
 from app.db import kb_db
-from app.deps import get_vs,get_embeddings
+from app.deps import get_vs
 from app.ingestion.loader import load_single_file,split_with_visibility,load_docs,split_docs
 from app.config import settings
 import time
@@ -19,13 +19,17 @@ from app.router_graph import router_graph
 from app.db.redis_session import load_session, save_session
 from app.api.auth_api import router as auth_router, get_current_user
 from app.api.rbac_api import router as rbac_router
-from app.secutiry.rbac.perm import check_permission
+from app.security.rbac.perm import check_permission
+from app.api.audio_api import router as audio_router
+
 
 app = FastAPI(title="Enterprise KB Assistant")
 app.include_router(auth_router)
 app.include_router(rbac_router)
 
 app.include_router(kb_api.router)
+app.include_router(audio_router)
+
 
 
 # 添加 CORS 中间件

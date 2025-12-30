@@ -1,7 +1,7 @@
 from datetime import datetime
 from app.db.mysql import get_conn
 from app.model.auth_model import RegisterReq
-from app.security import hash_password
+from app.security.security import hash_password
 
 
 # ---------------- DB helpers ----------------
