@@ -11,16 +11,17 @@ from app.ingestion.loader import load_single_file, split_with_visibility
 from app.security.rbac.perm import check_permission
 from app.rag.chroma_admin import count_by_doc_id, delete_by_doc_id, update_visibility_by_doc_id
 from app.model.kb_model import KBDocListItem, KBDocDetail, KBDocVisibilityUpdateReq, KBDocReembedResp, KBDocPageResp
+from app.security.kb_visibility import normalize_visibility
 
 router = APIRouter(prefix="/kb", tags=["kb"])
-ALLOWED_VISIBILITIES = {"public", "internal", "hr", "it"}
-
-
-def normalize_visibility(v: str) -> str:
-    v = (v or "").strip().lower()
-    if v not in ALLOWED_VISIBILITIES:
-        raise HTTPException(status_code=400, detail=f"invalid visibility: {v}")
-    return v
+# ALLOWED_VISIBILITIES = {"public", "internal", "hr", "it"}
+#
+#
+# def normalize_visibility(v: str) -> str:
+#     v = (v or "").strip().lower()
+#     if v not in ALLOWED_VISIBILITIES:
+#         raise HTTPException(status_code=400, detail=f"invalid visibility: {v}")
+#     return v
 
 
 @router.get("/docs", response_model=list[KBDocListItem])

@@ -30,3 +30,6 @@ faster-whisper>=1.0.0   # ASR语音转文字
 ffmpeg-python>=0.2.0    # 调用ffmpeg
 soundfile>=0.12.1
 numpy>=1.26.0
+
+celery==5.6.0
+amqp==5.3.1

@@ -13,8 +13,8 @@ from app.audio.clip import clip_audio_to_mp3
 from fastapi.responses import FileResponse
 
 from app.deps import get_audio_vs
-from app.security.rbac.perm import check_permission,compute_allowed_kb_visibilities
-# from app.security.kb_visibility import normalize_visibility
+from app.security.rbac.perm import check_permission
+from app.security.kb_visibility import compute_allowed_kb_visibilities
 from app.audio.audio_loader import ffprobe_duration_ms, transcode_to_wav_16k_mono
 from app.audio.asr import ASR
 from app.audio.segmenter import merge_by_max_duration
