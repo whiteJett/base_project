@@ -42,3 +42,30 @@ class AudioSearchResp(BaseModel):
     k: int
     allowed_visibilities: List[str]
     hits: List[AudioSearchHit]
+
+# app/model/audio_model.py
+
+class AudioIngestAsyncResp(BaseModel):
+    """异步上传任务提交后的返回结构"""
+    job_id: str
+    audio_id: str
+    stored_as: str
+    visibility: str
+    celery_task_id: str
+    status_url: str
+
+class AudioJobResp(BaseModel):
+    """任务状态查询的返回结构"""
+    job_id: str
+    audio_id: str
+    celery_task_id: Optional[str] = None
+    status: str
+    progress: int
+    message: Optional[str] = None
+    cancel_requested: bool = False
+    overwrite: bool = False
+    delete_old_file: bool = False
+    old_stored_path: Optional[str] = None
+    cancelled_at: Optional[datetime] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None

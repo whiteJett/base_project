@@ -20,6 +20,7 @@ def allowed_kb_visibilities(perms: Iterable[str]) -> list[str]:
     根据权限集合计算允许访问的可见性级别。
     这里需要你定义具体的映射逻辑。
     """
+    perms = perms or []
     allowed = ["public"]  # 所有人都能看 public
 
     # 示例逻辑：如果有特定权限，则允许看 internal
