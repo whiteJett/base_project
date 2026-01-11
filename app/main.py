@@ -22,6 +22,9 @@ from app.api.rbac_api import router as rbac_router
 from app.security.rbac.perm import check_permission
 from app.api.audio_api import router as audio_router
 
+from app.api.audio_admin_api import router as audio_admin_router
+
+
 
 app = FastAPI(title="Enterprise KB Assistant")
 app.include_router(auth_router)
@@ -29,6 +32,8 @@ app.include_router(rbac_router)
 
 app.include_router(kb_api.router)
 app.include_router(audio_router)
+app.include_router(audio_admin_router)
+
 
 
 
