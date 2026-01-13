@@ -14,12 +14,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel#--->把类变成jason
 
 from app.model.auth_model import UserInDB
-from app.rag.chroma_admin import delete_by_doc_id
+from app.chroma.chroma_kb_admin import delete_by_doc_id
 from app.router_graph import router_graph
 from app.db.redis_session import load_session, save_session
 from app.api.auth_api import router as auth_router, get_current_user
 from app.api.rbac_api import router as rbac_router
-from app.security.rbac.perm import check_permission
+from app.rbac.rbac_check_permission import check_permission
 from app.api.audio_api import router as audio_router
 
 from app.api.audio_admin_api import router as audio_admin_router
@@ -160,7 +160,7 @@ async def ingest(    #假象多线程
     vs.add_documents(chunks)
 
     # 5) 更新注册表——此处的注册表只是一个叫法，实际上就是mysql，和windwos的注册表无关
-    from app.rag.chroma_admin import count_by_doc_id
+    from app.chroma.chroma_kb_admin import count_by_doc_id
     chroma_cnt = count_by_doc_id(doc_id)
 
     kb_db.upsert_kb_document(

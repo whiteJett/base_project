@@ -6,10 +6,10 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from app.api.auth_api import UserInDB, get_current_user
 from app.celery_app import celery_app
-from app.security.rbac.perm import check_permission
+from app.rbac.rbac_check_permission import check_permission
 
 from app.db import audio_db, audio_job_db
-from app.rag.chroma_admin import (
+from app.chroma.chroma_audio_admin import (
     delete_many_audio_ids,
     update_visibility_by_audio_id,
     reset_audio_collection,

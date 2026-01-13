@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Iterable
 
-from app.security.rbac.perm import _resolve_perms
+from app.rbac.rbac_check_permission import _resolve_perms
 
 # 定义允许的可见性范围（根据你提供的代码，只保留了 public 和 internal）
 # 注意：原项目中还有 'hr', 'it'，如果需要请在这里加上
@@ -24,7 +24,7 @@ def allowed_kb_visibilities(perms: Iterable[str]) -> list[str]:
     allowed = ["public"]  # 所有人都能看 public
 
     # 示例逻辑：如果有特定权限，则允许看 internal
-    # 你可以根据实际的权限代码 (perm_codes.py) 修改这里
+    # 你可以根据实际的权限代码 (rbac_codes.py) 修改这里
     if "kb.view_internal" in perms or "system.manage_roles" in perms:
         allowed.append("internal")
 
