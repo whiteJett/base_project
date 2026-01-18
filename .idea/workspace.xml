@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v8.6">
-      <change afterPath="$PROJECT_DIR$/app/rag/audio_hybrid.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/rag/es_audio_admin.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/rag/torch_reranker.py" afterDir="false" />
+    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v6.1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/audio/pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/audio/pipeline.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/audio_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/audio_api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/rag/audio_hybrid.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/rag/audio_hybrid.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/rag/torch_reranker.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/rag/torch_reranker.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,6 +68,7 @@
     &quot;Python.retrieve_audio.executor&quot;: &quot;Run&quot;,
     &quot;Python.security.executor&quot;: &quot;Run&quot;,
     &quot;Python.segmenter.executor&quot;: &quot;Run&quot;,
+    &quot;Python.torch_reranker.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
@@ -105,7 +104,7 @@
       <recent name="$PROJECT_DIR$/app/api" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.retrieve_audio">
+  <component name="RunManager" selected="Python.torch_reranker">
     <configuration name="1" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="PythonProject1" />
       <option name="ENV_FILES" value="" />
@@ -202,7 +201,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="segmenter" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="torch_reranker" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="PythonProject1" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -211,13 +210,13 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/audio" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/rag" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/audio/segmenter.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/rag/torch_reranker.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -228,11 +227,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.torch_reranker" />
         <item itemvalue="Python.retrieve_audio" />
         <item itemvalue="Python.1" />
         <item itemvalue="Python.audio_loader" />
         <item itemvalue="Python.asr" />
-        <item itemvalue="Python.segmenter" />
       </list>
     </recent_temporary>
   </component>
@@ -488,6 +487,7 @@
     <SUITE FILE_PATH="coverage/PythonProject1$segmenter.coverage" NAME="segmenter 覆盖结果" MODIFIED="1766910495520" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/audio" />
     <SUITE FILE_PATH="coverage/PythonProject1$audio_loader.coverage" NAME="audio_loader 覆盖结果" MODIFIED="1766911369740" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/audio" />
     <SUITE FILE_PATH="coverage/PythonProject1$security.coverage" NAME="security 覆盖结果" MODIFIED="1765858155928" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/PythonProject1$torch_reranker.coverage" NAME="torch_reranker 覆盖结果" MODIFIED="1768458929547" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/rag" />
     <SUITE FILE_PATH="coverage/PythonProject1$redis_session.coverage" NAME="redis_session 覆盖结果" MODIFIED="1765590213592" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/db" />
     <SUITE FILE_PATH="coverage/PythonProject1$asr.coverage" NAME="asr 覆盖结果" MODIFIED="1766911039172" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/audio" />
     <SUITE FILE_PATH="coverage/PythonProject1$build_index.coverage" NAME="build_index 覆盖结果" MODIFIED="1764643837645" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/ingestion" />

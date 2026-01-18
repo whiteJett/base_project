@@ -42,7 +42,7 @@ def hybrid_search(
     min_rerank_score: float | None = None,
 ) -> list[Candidate]:
     """ hybrid_search()里混合了三步：
-    向量检索（语义召回）+ 关键词检索（ES精确召回）+ 融合 + 重排（RRF + reranker）
+    向量检索（语义召回）+ 关键词检索（ES精确召回）+ （融合（RRF） + 重排（reranker）（RRF + reranker））
     """
     k = max(1, min(int(k), 50))
     top_v = max(k, min(int(top_v), 200))
@@ -117,6 +117,7 @@ def hybrid_search(
     # RRF排序 + 截断到rerank的候选数
     candidates = sorted(merged.values(), key=lambda x: x.rrf_score, reverse=True)  # 先按融合分数rrf_score从高到低排
     candidates = candidates[:top_n_for_rerank] # 截断：只取前top_n_for_rerank条进入rerank
+    #这里核心部分已经完成，，我们按照rrf做了从高到底的排序
 
     texts = [c.text for c in candidates]  # 把候选的text拿出来组成列表
     scores = rerank_scores(q, texts)  # rerank_scores返回等长的分数列表

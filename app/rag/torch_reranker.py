@@ -53,3 +53,7 @@ def rerank_scores(query: str, texts: list[str]) -> list[float]:
 
             out.extend([float(x) for x in s.cpu().tolist()])  # s.cpu()确保张量在CPU上，然后把tensor转成float加入out
     return out
+
+
+text=['北京今天的天气是-5','天津今天的天气-2','张三有20个苹果']
+print(rerank_scores('北京的天气是多少？', text))

@@ -36,6 +36,8 @@ from app.model.audio_model import (
     AudioAskReq,
 )
 from app.chroma.chroma_audio_admin import delete_by_audio_id
+from app.rag.es_audio_admin import reset_audio_index
+from app.rag.audio_hybrid import hybrid_search
 from app.rbac.rbac_check_permission import check_permission
 from app.security.kb_visibility import allowed_kb_visibilities
 from app.tasks.audio_tasks import audio_ingest_task, audio_reindex_task
@@ -216,6 +218,13 @@ def _build_audio_hits(docs_scores, allowed_vis_set: set[str], base: str, mode: s
 
     return results
 
+def _compute_allowed_visibilities(user) -> list[str]:
+    perms = set(getattr(user, "permissions", []) or [])
+    allowed = ["public"]
+    if "kb.view_internal" in perms or "kb.manage_docs" in perms:
+        allowed.append("internal")
+    return allowed
+
 
 # ==========================================
 # 2. 核心接口
@@ -293,6 +302,16 @@ async def ingest_audio(
         celery_task_id=async_result.id,
         status_url=f"/audio/jobs/{job_id}",
     )
+
+@router.post("/admin/reset_es_audio_index")
+def admin_reset_es_audio_index(current_user: UserInDB = Depends(get_current_user)):
+    # 这里沿用你已有的 kb.manage_docs 管理权限逻辑
+    perms = set(getattr(current_user, "permissions", []) or [])
+    if not getattr(current_user, "is_super_admin", False) and "kb.manage_docs" not in perms:
+        raise HTTPException(status_code=403, detail="Missing permission: kb.manage_docs")
+
+    reset_audio_index()
+    return {"ok": True, "index": settings.es_audio_index}
 
 
 @router.get("/jobs/{job_id}", response_model=AudioJobResp)
