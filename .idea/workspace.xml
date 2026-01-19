@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v6.1">
+    <list default="true" id="ee8112f0-312a-4370-8679-2bc3f199c287" name="更改" comment="修改v9.0">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/audio_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/audio_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/rag/audio_hybrid.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/rag/audio_hybrid.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/rag/torch_reranker.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/rag/torch_reranker.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -293,6 +290,7 @@
       <workItem from="1768307624012" duration="6868000" />
       <workItem from="1768382031484" duration="26000" />
       <workItem from="1768443537267" duration="1426000" />
+      <workItem from="1768804413335" duration="688000" />
     </task>
     <task id="LOCAL-00001" summary="项目代码第一版">
       <option name="closed" value="true" />
